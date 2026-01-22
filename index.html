@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Vault | Soberanía Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fuentes Futuristas -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-blue': '#00f3ff',
+                        'neon-green': '#0aff00',
+                        'neon-red': '#ff003c',
+                        'deep-space': '#050505',
+                        'cyber-gray': '#0a0a0a',
+                        'glass-border': 'rgba(255, 255, 255, 0.08)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; opacity: 0.4;
+        }
+
+        .glow-text { text-shadow: 0 0 10px rgba(0, 243, 255, 0.5); }
+        .text-gradient {
+            background: linear-gradient(to right, #00f3ff, #0aff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mockup de Celular */
+        .phone-mockup {
+            border: 14px solid #1a1a1a;
+            border-radius: 36px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+            box-shadow: 0 0 60px rgba(0, 243, 255, 0.15);
+        }
+        .notch {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 40%; height: 25px; background: #1a1a1a;
+            border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; z-index: 10;
+        }
+        
+        /* Animación suave para la capa de la calculadora */
+        #mockup-calc {
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-rajdhani antialiased selection:bg-neon-blue selection:text-black">
+
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Hero Section Informativo -->
+    <header class="relative min-h-screen flex items-center justify-center py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-deep-space z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Texto Principal -->
+            <div class="space-y-10 animate-float">
+                <div class="space-y-2">
+                    <h1 class="text-5xl md:text-7xl font-orbitron font-black leading-[0.9] text-white">
+                        GHOST <br>
+                        <span class="text-gradient glow-text">VAULT</span>
+                    </h1>
+                    <h2 class="text-2xl font-bold text-gray-300 font-orbitron tracking-widest pt-2">
+                        ECOSISTEMA DE COMUNICACIÓN SOBERANA & ANTI-FORENSE
+                    </h2>
+                </div>
+                
+                <h3 class="text-xl text-neon-blue font-bold font-orbitron border-l-4 border-neon-blue pl-4">
+                    La Definición Definitiva de Privacidad en la Era Digital
+                </h3>
+                
+                <p class="text-lg text-gray-300 leading-relaxed text-justify">
+                    En un entorno donde la vigilancia digital es omnipresente, Ghost Vault no es simplemente una aplicación de mensajería; es un <strong class="text-white">búnker digital esteganográfico</strong>. Hemos diseñado una arquitectura de "Cero Confianza" (Zero-Trust) que combina camuflaje social, criptografía de grado militar y contramedidas anti-espionaje activas para garantizar una inexpugnabilidad total.
+                </p>
+                
+                <p class="text-sm text-gray-500 font-mono">
+                    A continuación, se detalla la suite de tecnologías que convierten a Ghost Vault en el sistema más seguro del mercado:
+                </p>
+            </div>
+
+            <!-- Visualización del App (Animada) -->
+            <div class="relative flex justify-center group">
+                <div class="absolute inset-0 bg-neon-blue/10 blur-[120px] rounded-full opacity-50"></div>
+                
+                <div class="phone-mockup h-[650px] w-[320px] relative z-10">
+                    <div class="notch"></div>
+                    <div class="h-full w-full flex flex-col relative bg-black">
+                        
+                        <!-- Capa Real (Chat Seguro - Fondo) -->
+                        <div class="absolute inset-0 bg-zinc-950 flex flex-col pt-12 p-4 z-10">
+                            <!-- Header Chat -->
+                            <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-blue-700 flex items-center justify-center text-black font-bold font-orbitron">K</div>
+                                    <div>
+                                        <div class="font-bold text-sm text-white">Agente K</div>
+                                        <div class="text-[10px] text-neon-green flex items-center gap-1">
+                                            <i data-lucide="shield-check" class="w-3 h-3"></i> EN LÍNEA
+                                        </div>
+                                    </div>
+                                </div>
+                                <i data-lucide="settings" class="w-5 h-5 text-zinc-600"></i>
+                            </div>
+                            
+                            <!-- Mensajes -->
+                            <div class="space-y-4 flex-1">
+                                <div class="flex flex-col items-start animate-pulse">
+                                    <div class="bg-zinc-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-xs text-gray-300 border border-white/5">
+                                        Acceso autorizado. Bóveda desbloqueada correctamente.
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end">
+                                    <div class="bg-blue-900/30 border border-neon-blue/30 p-3 rounded-2xl rounded-tr-none max-w-[85%] text-xs text-blue-100">
+                                        <div class="flex items-center gap-1 mb-1 text-neon-blue">
+                                            <i data-lucide="flame" class="w-3 h-3"></i> <span class="text-[8px] font-bold uppercase">Burn Mode</span>
+                                        </div>
+                                        Archivos transferidos. Eliminando rastros locales...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input -->
+                            <div class="mt-4 pt-4 border-t border-white/5">
+                                <div class="flex gap-2">
+                                    <div class="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-500">
+                                        <i data-lucide="plus" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="flex-1 bg-zinc-900 rounded-full px-4 flex items-center text-zinc-500 text-xs">
+                                        Mensaje cifrado...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Capa de Camuflaje (Calculadora Animada - Frente) -->
+                        <div class="absolute inset-0 bg-black flex flex-col p-5 z-20" id="mockup-calc">
+                            <div class="flex-1 flex flex-col justify-end mb-6">
+                                <div class="text-right text-white text-5xl font-light font-mono tracking-widest" id="mockup-display"></div>
+                            </div>
+                            <!-- Diseño Nativo Android -->
+                            <div class="grid grid-cols-4 gap-3">
+                                <div class="h-14 w-14 rounded-full bg-zinc-300 text-black flex items-center justify-center font-bold text-lg">AC</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-300 text-black flex items-center justify-center font-bold text-lg">()</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-300 text-black flex items-center justify-center font-bold text-lg">%</div>
+                                <div class="h-14 w-14 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl">÷</div>
+                                
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">7</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">8</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">9</div>
+                                <div class="h-14 w-14 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl">×</div>
+                                
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">4</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">5</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">6</div>
+                                <div class="h-14 w-14 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl">-</div>
+                                
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">1</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">2</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">3</div>
+                                <div class="h-14 w-14 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl">+</div>
+                                
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">0</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">.</div>
+                                <div class="h-14 w-14 rounded-full bg-zinc-800 text-white flex items-center justify-center text-xl">⌫</div>
+                                <div class="h-14 w-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold shadow-[0_0_15px_rgba(37,99,235,0.6)]">=</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DOCUMENTACIÓN TÉCNICA DETALLADA -->
+    <main class="max-w-5xl mx-auto px-6 pb-32 space-y-24 relative z-10">
+        
+        <!-- SECCIÓN 1 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-neon-blue">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-neon-blue/10 p-3 rounded-lg"><i data-lucide="ghost" class="w-8 h-8 text-neon-blue"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">1. Esteganografía de Acceso <span class="text-gray-500 text-lg ml-2">(Camuflaje Perfecto)</span></h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                A diferencia de otras apps seguras (Signal, Telegram) que son visibles en el menú del teléfono, Ghost Vault opera bajo una capa de invisibilidad.
+            </p>
+            <div class="grid md:grid-cols-1 gap-8">
+                <div class="space-y-2">
+                    <h3 class="text-neon-blue font-bold text-xl font-orbitron">Interfaz de Cobertura</h3>
+                    <p class="text-gray-400 leading-relaxed">La aplicación se instala y comporta como una Calculadora Funcional Nativa. Realiza operaciones matemáticas reales, engañando a cualquier observador casual.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-neon-blue font-bold text-xl font-orbitron">Acceso Biométrico-Matemático</h3>
+                    <p class="text-gray-400 leading-relaxed">No existe un botón de "Login". El acceso a la bóveda oculta se realiza únicamente mediante una Ecuación Maestra definida por el usuario. Al digitar el código y ejecutar la operación, la calculadora se desensambla para revelar el núcleo de comunicaciones.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-neon-blue font-bold text-xl font-orbitron">Negabilidad Plausible</h3>
+                    <p class="text-gray-400 leading-relaxed">Si se le obliga a desbloquear el teléfono, el usuario puede abrir la app y mostrar una simple calculadora, manteniendo la existencia del chat en total secreto.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-purple-500">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-purple-500/10 p-3 rounded-lg"><i data-lucide="cpu" class="w-8 h-8 text-purple-500"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">2. Criptografía Híbrida & Resistencia Post-Cuántica</h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                El núcleo de seguridad se basa en estándares NIST utilizados por agencias de inteligencia, preparados para resistir ataques de fuerza bruta y computación futura.
+            </p>
+            <div class="grid md:grid-cols-1 gap-8">
+                <div class="space-y-2">
+                    <h3 class="text-purple-400 font-bold text-xl font-orbitron">Cifrado AES-GCM 256-bit (At-Rest)</h3>
+                    <p class="text-gray-400 leading-relaxed">Todos los datos almacenados en el dispositivo (contactos, logs, historial) se cifran localmente utilizando Advanced Encryption Standard en modo Galois/Counter Mode. Esto garantiza no solo la confidencialidad, sino la integridad de los datos.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-purple-400 font-bold text-xl font-orbitron">Derivación de Claves PBKDF2</h3>
+                    <p class="text-gray-400 leading-relaxed">La llave de desencriptado no se guarda en el dispositivo. Se genera dinámicamente en la memoria RAM a partir de la ecuación del usuario mediante 100,000 iteraciones de hashing, haciendo inútil cualquier intento de extracción forense del almacenamiento físico.</p>
+                </div>
+                <div class="bg-purple-900/20 p-6 rounded-xl border border-purple-500/30">
+                    <h3 class="text-white font-bold text-xl font-orbitron mb-2 flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5"></i> Arquitectura Post-Cuántica (PQC Ready)</h3>
+                    <p class="text-gray-300 leading-relaxed">Utilizamos un modelo de llaves efímeras en la transmisión. Aunque un atacante intercepte el tráfico hoy para desencriptarlo con una computadora cuántica en 10 años, la naturaleza volátil y la rotación de claves hacen que la información sea matemáticamente irrecuperable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-red-500">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-red-500/10 p-3 rounded-lg"><i data-lucide="eye-off" class="w-8 h-8 text-red-500"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">3. Escudo de Privacidad Activa <span class="text-gray-500 text-lg ml-2">(Anti-Screening)</span></h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                Hemos implementado un motor de defensa contra software de espionaje visual (RATs) y accesos físicos no autorizados.
+            </p>
+            <ul class="space-y-6">
+                <li class="flex gap-4">
+                    <i data-lucide="monitor-off" class="w-6 h-6 text-red-500 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="text-white font-bold text-lg font-orbitron">Bloqueo de Espejo y Streaming</h3>
+                        <p class="text-gray-400 mt-1">La aplicación detecta intentos de Screen Mirroring (duplicar pantalla a TV/PC) o grabación de pantalla.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <i data-lucide="layers" class="w-6 h-6 text-red-500 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="text-white font-bold text-lg font-orbitron">Ofuscación Instantánea</h3>
+                        <p class="text-gray-400 mt-1">Mediante event listeners de bajo nivel, si la aplicación pierde el foco (el usuario cambia de app, baja la barra de notificaciones o entra una llamada), la interfaz se renderiza en negro absoluto (#000000) instantáneamente. Esto impide que el sistema operativo tome "capturas de pantalla" para el historial de apps recientes y bloquea la visión a cualquier malware que intente grabar la sesión.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4">
+                    <i data-lucide="camera-off" class="w-6 h-6 text-red-500 flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="text-white font-bold text-lg font-orbitron">Anti-Screenshot</h3>
+                        <p class="text-gray-400 mt-1">La arquitectura web-nativa impide la captura de pantalla convencional en entornos protegidos.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN 4 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-orange-500">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-orange-500/10 p-3 rounded-lg"><i data-lucide="flame" class="w-8 h-8 text-orange-500"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">4. Protocolos de Autodestrucción <span class="text-gray-500 text-lg ml-2">(Burn-on-Read)</span></h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                El control de la información es absoluto y granular.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-orange-400 font-bold text-xl font-orbitron mb-2">Modo Incinerador (Flame)</h3>
+                    <p class="text-gray-400 leading-relaxed">Con un solo toque, se activa el protocolo de efimeridad. Los mensajes enviados y recibidos bajo este modo inician un temporizador criptográfico. 5 segundos después de ser descifrados en la pantalla del receptor, se sobrescriben en la memoria y se eliminan permanentemente.</p>
+                </div>
+                <div>
+                    <h3 class="text-orange-400 font-bold text-xl font-orbitron mb-2">Limpieza de RAM</h3>
+                    <p class="text-gray-400 leading-relaxed">Al cerrar la sesión o bloquear la bóveda, las claves de cifrado se purgan de la Memoria de Acceso Aleatorio (RAM), dejando cero rastros recuperables.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-neon-green">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-neon-green/10 p-3 rounded-lg"><i data-lucide="skull" class="w-8 h-8 text-neon-green"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">5. Mecanismo de Pánico "Kill Switch"</h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                Diseñado para situaciones de coacción extrema o compromiso físico del dispositivo.
+            </p>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-neon-green font-bold text-xl font-orbitron mb-2">Detonación Táctica</h3>
+                    <p class="text-gray-400 leading-relaxed">Un gesto oculto (triple toque en la barra superior segura) o un código de emergencia en la calculadora (000000) ejecuta un Wipe de Nivel Bajo.</p>
+                </div>
+                <div>
+                    <h3 class="text-neon-green font-bold text-xl font-orbitron mb-2">Consecuencia</h3>
+                    <p class="text-gray-400 leading-relaxed">Se elimina la base de datos cifrada, se limpian los tokens de sesión y se fuerza un reinicio de la aplicación a su estado de fábrica. Parecerá que la app acaba de ser instalada por primera vez.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6 -->
+        <section class="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-blue-500">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-blue-500/10 p-3 rounded-lg"><i data-lucide="server-off" class="w-8 h-8 text-blue-500"></i></div>
+                <h2 class="text-3xl font-bold font-orbitron text-white">6. Arquitectura Zero-Knowledge <span class="text-gray-500 text-lg ml-2">(Conocimiento Cero)</span></h2>
+            </div>
+            <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                Nuestro servidor actúa únicamente como un repetidor ciego (Blind Relay).
+            </p>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-blue-400 font-bold text-xl font-orbitron mb-2">Sin Rastros en la Nube</h3>
+                    <p class="text-gray-400 leading-relaxed">El servidor no almacena mensajes, no guarda agendas de contactos y no conoce la identidad real de los usuarios (solo alias criptográficos).</p>
+                </div>
+                <div>
+                    <h3 class="text-blue-400 font-bold text-xl font-orbitron mb-2">Soberanía de Datos</h3>
+                    <p class="text-gray-400 leading-relaxed">Toda la información reside cifrada única y exclusivamente en el dispositivo del usuario final. Nosotros no podemos leer sus mensajes ni aunque una orden judicial lo requiera, porque matemáticamente no tenemos las llaves.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN -->
+        <div class="text-center py-12">
+            <div class="inline-block p-8 border border-white/10 rounded-2xl bg-zinc-900/50 backdrop-blur-sm">
+                <i data-lucide="shield-check" class="w-12 h-12 text-neon-green mx-auto mb-4"></i>
+                <p class="text-xl md:text-2xl font-orbitron text-white leading-relaxed max-w-3xl mx-auto">
+                    "Ghost Vault no es una app, es un sistema de defensa personal digital. Es la única herramienta capaz de garantizar la privacidad en un mundo hostil."
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Simple Informativo -->
+    <footer class="bg-black pt-16 pb-8 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-orbitron font-bold text-white mb-4 tracking-widest">GHOST VAULT</h2>
+            <p class="text-xs text-zinc-600 font-mono">
+                &copy; 2024 GHOST SYSTEMS. SECURE ARCHITECTURE.<br>
+                ESTABLISHED CONNECTION.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Efectos (Partículas) -->
+    <script>
+        lucide.createIcons();
+
+        // ANIMACIÓN DE MOCKUP INTERACTIVO
+        const display = document.getElementById('mockup-display');
+        const calcLayer = document.getElementById('mockup-calc');
+        const code = "2501"; // Código de ejemplo
+
+        function playMockupAnimation() {
+            // Reinicio
+            display.textContent = "";
+            calcLayer.style.opacity = "1";
+            
+            // Simular escritura
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                display.textContent += code[i];
+                i++;
+                if (i >= code.length) {
+                    clearInterval(typeInterval);
+                    // Pausa breve y luego "Abrir bóveda"
+                    setTimeout(() => {
+                        calcLayer.style.opacity = "0";
+                        // Mantener chat visible un tiempo y luego reiniciar
+                        setTimeout(playMockupAnimation, 4000); 
+                    }, 800);
+                }
+            }, 600);
+        }
+
+        // Iniciar animación al cargar
+        setTimeout(playMockupAnimation, 1000);
+
+        // EFECTO DE FONDO (CANVAS)
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+                this.size = Math.random() * 1.5;
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 243, 255, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < 40; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, i) => {
+                p.update();
+                p.draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const d = Math.sqrt((p.x - p2.x)**2 + (p.y - p2.y)**2);
+                    if (d < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 243, 255, ${0.05 * (1 - d/100)})`;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        init();
+        animate();
+    </script>
+</body>
+</html>
